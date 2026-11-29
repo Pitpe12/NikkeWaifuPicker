@@ -12,6 +12,7 @@
   <script src="roster-tetra.js" defer></script>
   <script src="roster-pilgrim-standards.js" defer></script>
   <script src="matching.js" defer></script>
+  <script src="result-card.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -73,9 +74,11 @@
           <h3>Why you matched</h3>
           <ul class="match-reasons" id="result-reasons"></ul>
           <div class="result-actions">
-            <button class="button button-primary" type="button" id="retake">Retake the quiz</button>
+            <button class="button button-primary" type="button" id="download-card">Download result card</button>
+            <button class="button button-secondary" type="button" id="retake">Retake the quiz</button>
             <a class="button button-secondary" id="result-artwork" target="_blank" rel="noopener noreferrer">View unit artwork</a>
           </div>
+          <p class="download-status" id="download-status" role="status"></p>
         </div>
       </section>
 

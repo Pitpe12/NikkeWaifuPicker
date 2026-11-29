@@ -206,6 +206,7 @@ fieldset { display: grid; margin: 0; padding: 0; min-inline-size: 0; border: 0; 
 .match-reasons h4 { margin-bottom: .4rem; font-size: 1.1rem; }
 .match-reasons p { color: var(--muted); }
 .result-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.download-status:not(:empty) { margin-top: .75rem; color: var(--red-dark); }
 .message { margin-top: 1rem; }
 
 @media (max-width: 48rem) {
