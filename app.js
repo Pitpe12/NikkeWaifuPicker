@@ -6,6 +6,8 @@ const stage = document.querySelector('#question-stage');
 const count = document.querySelector('#question-count');
 const questionTitle = document.querySelector('#question-title');
 const resultTitle = document.querySelector('#result-title');
+const resultLabel = document.querySelector('#result-label');
+const resultUsername = document.querySelector('#result-username');
 const artworkLink = document.querySelector('#result-artwork');
 const downloadCard = document.querySelector('#download-card');
 const downloadStatus = document.querySelector('#download-status');
@@ -17,6 +19,7 @@ const answerLabels = ['A', 'B', 'C', 'D'];
 let questionIndex = 0;
 let answers = [];
 let optionOrders = [];
+let resultUnit;
 let cardRequest;
 
 function showScreen(screen, heading) {
@@ -64,6 +67,7 @@ function startQuiz() {
   questionIndex = 0;
   answers = [];
   optionOrders = questions.map(question => shuffledOptionIndices(question.options));
+  resultUnit = undefined;
   clearResultDownload();
   renderQuestion();
 }
@@ -75,9 +79,9 @@ function clearResultDownload() {
   cardRequest = undefined;
 }
 
-async function prepareResultDownload(unit) {
+async function prepareResultDownload(unit, matchLabel) {
   clearResultDownload();
-  const request = createResultCardImage(unit);
+  const request = createResultCardImage(unit, matchLabel);
   cardRequest = request;
   try {
     const image = await request;
@@ -89,8 +93,17 @@ async function prepareResultDownload(unit) {
   }
 }
 
+function updateResultPersonalization() {
+  if (!resultUnit) return;
+  const username = resultUsername.value.trim();
+  const matchLabel = username ? `Match for ${username}` : 'Your match';
+  resultLabel.textContent = matchLabel;
+  prepareResultDownload(resultUnit, matchLabel);
+}
+
 function renderResult() {
   const match = findMatch(roster, questions, answers);
+  resultUnit = match.unit;
   resultTitle.textContent = match.unit.name;
   document.querySelector('#result-squad').textContent = match.unit.squad;
   document.querySelector('#result-description').textContent = match.unit.description;
@@ -107,12 +120,13 @@ function renderResult() {
     return item;
   });
   document.querySelector('#result-reasons').replaceChildren(...reasons);
+  updateResultPersonalization();
   showScreen(result, resultTitle);
-  prepareResultDownload(match.unit);
 }
 
 document.querySelector('#start').addEventListener('click', startQuiz);
 document.querySelector('#retake').addEventListener('click', startQuiz);
+resultUsername.addEventListener('input', updateResultPersonalization);
 
 answersField.addEventListener('change', event => {
   if (!event.target.matches('input[name="answer"]')) return;

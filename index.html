@@ -6,14 +6,14 @@
   <meta name="description" content="Answer 12 questions to discover your NIKKE match in this unofficial fan quiz.">
   <meta name="theme-color" content="#f2eee6">
   <title>NIKKE Waifu Picker</title>
-  <link rel="stylesheet" href="styles.css?v=png-export">
+  <link rel="stylesheet" href="styles.css?v=card-username">
   <script src="questions.js" defer></script>
   <script src="roster-elysion-missilis.js" defer></script>
   <script src="roster-tetra.js" defer></script>
   <script src="roster-pilgrim-standards.js" defer></script>
   <script src="matching.js" defer></script>
-  <script src="result-card.js?v=png-export" defer></script>
-  <script src="app.js?v=png-export" defer></script>
+  <script src="result-card.js?v=card-username" defer></script>
+  <script src="app.js?v=card-username" defer></script>
 </head>
 <body>
   <div class="site-frame">
@@ -63,7 +63,7 @@
         <div class="dossier">
           <div class="dossier-meta"><span>OUTPOST COMPATIBILITY FILE</span><span>FILE OPEN</span></div>
           <div class="dossier-body">
-            <p class="result-label">Your match</p>
+            <p class="result-label" id="result-label">Your match</p>
             <h2 id="result-title" tabindex="-1"></h2>
             <dl class="result-squad"><dt>Squad</dt><dd id="result-squad"></dd></dl>
             <p id="result-description"></p>
@@ -73,6 +73,10 @@
         <div class="result-copy">
           <h3>Why you matched</h3>
           <ul class="match-reasons" id="result-reasons"></ul>
+          <label class="result-username" for="result-username">
+            <span>Username <span class="optional">(optional)</span></span>
+            <input id="result-username" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+          </label>
           <div class="result-actions">
             <a class="button button-primary" id="download-card" download>Download result card</a>
             <button class="button button-secondary" type="button" id="retake">Retake the quiz</button>

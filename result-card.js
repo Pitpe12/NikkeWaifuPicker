@@ -14,7 +14,7 @@ function cardTextLines(context, text, width) {
   return lines;
 }
 
-function drawResultCard(canvas, unit) {
+function drawResultCard(canvas, unit, matchLabel) {
   canvas.width = 1200;
   canvas.height = 630;
   const context = canvas.getContext('2d');
@@ -46,7 +46,7 @@ function drawResultCard(canvas, unit) {
   context.textAlign = 'left';
 
   context.font = `700 26px ${body}`;
-  context.fillText('Your match', margin, 149);
+  context.fillText(matchLabel, margin, 149, textWidth);
 
   context.fillStyle = paper;
   context.font = `800 76px ${display}`;
@@ -87,9 +87,9 @@ function drawResultCard(canvas, unit) {
   context.fill();
 }
 
-async function createResultCardImage(unit) {
+async function createResultCardImage(unit, matchLabel) {
   const canvas = document.createElement('canvas');
-  drawResultCard(canvas, unit);
+  drawResultCard(canvas, unit, matchLabel);
   return new Promise((resolve, reject) => {
     canvas.toBlob(image => {
       if (image) resolve(image);

@@ -1,6 +1,6 @@
 # NIKKE Waifu Picker
 
-An unofficial fan quiz inspired by [Dere Quiz](https://github.com/Pitpe12/derequiz). Answer six questions about what draws you to someone and six about how you show up for others. Answer choices are shuffled each run. The Outpost dossier reveals one NIKKE unit and two reasons for the match, with a link to that version’s artwork on Enikk or Prydwen. Download the dossier as a PNG to save or share it.
+An unofficial fan quiz inspired by [Dere Quiz](https://github.com/Pitpe12/derequiz). Answer six questions about what draws you to someone and six about how you show up for others. Answer choices are shuffled each run. The Outpost dossier reveals one NIKKE unit and two reasons for the match, with a link to that version’s artwork on Enikk or Prydwen. Add an optional username to personalize the dossier and its downloadable PNG.
 
 [Play NIKKE Waifu Picker](https://pitpe12.github.io/NikkeWaifuPicker/)
 
