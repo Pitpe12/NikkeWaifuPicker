@@ -87,19 +87,13 @@ function drawResultCard(canvas, unit) {
   context.fill();
 }
 
-function downloadResultCard(unit) {
+async function createResultCardImage(unit) {
   const canvas = document.createElement('canvas');
   drawResultCard(canvas, unit);
-  const image = canvas.toDataURL('image/png');
-  if (!image.startsWith('data:image/png;')) throw new Error('Could not encode result card');
-
-  const link = document.createElement('a');
-  link.download = `nikke-waifu-picker-${unit.id}.png`;
-  link.href = image;
-  document.body.append(link);
-  try {
-    link.click();
-  } finally {
-    link.remove();
-  }
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(image => {
+      if (image) resolve(image);
+      else reject(new Error('Could not encode result card'));
+    }, 'image/png');
+  });
 }

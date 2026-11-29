@@ -7,6 +7,7 @@ const count = document.querySelector('#question-count');
 const questionTitle = document.querySelector('#question-title');
 const resultTitle = document.querySelector('#result-title');
 const artworkLink = document.querySelector('#result-artwork');
+const downloadCard = document.querySelector('#download-card');
 const downloadStatus = document.querySelector('#download-status');
 const answersField = document.querySelector('#answers');
 const back = document.querySelector('#back');
@@ -16,7 +17,7 @@ const answerLabels = ['A', 'B', 'C', 'D'];
 let questionIndex = 0;
 let answers = [];
 let optionOrders = [];
-let resultUnit;
+let cardRequest;
 
 function showScreen(screen, heading) {
   for (const section of [welcome, quiz, result]) section.hidden = section !== screen;
@@ -63,14 +64,33 @@ function startQuiz() {
   questionIndex = 0;
   answers = [];
   optionOrders = questions.map(question => shuffledOptionIndices(question.options));
-  resultUnit = undefined;
-  downloadStatus.textContent = '';
+  clearResultDownload();
   renderQuestion();
+}
+
+function clearResultDownload() {
+  if (downloadCard.hasAttribute('href')) URL.revokeObjectURL(downloadCard.href);
+  downloadCard.removeAttribute('href');
+  downloadStatus.textContent = '';
+  cardRequest = undefined;
+}
+
+async function prepareResultDownload(unit) {
+  clearResultDownload();
+  const request = createResultCardImage(unit);
+  cardRequest = request;
+  try {
+    const image = await request;
+    if (cardRequest !== request) return;
+    downloadCard.href = URL.createObjectURL(image);
+    downloadCard.download = `nikke-waifu-picker-${unit.id}.png`;
+  } catch {
+    if (cardRequest === request) downloadStatus.textContent = 'Couldn’t prepare the result card.';
+  }
 }
 
 function renderResult() {
   const match = findMatch(roster, questions, answers);
-  resultUnit = match.unit;
   resultTitle.textContent = match.unit.name;
   document.querySelector('#result-squad').textContent = match.unit.squad;
   document.querySelector('#result-description').textContent = match.unit.description;
@@ -88,19 +108,11 @@ function renderResult() {
   });
   document.querySelector('#result-reasons').replaceChildren(...reasons);
   showScreen(result, resultTitle);
+  prepareResultDownload(match.unit);
 }
 
 document.querySelector('#start').addEventListener('click', startQuiz);
 document.querySelector('#retake').addEventListener('click', startQuiz);
-document.querySelector('#download-card').addEventListener('click', () => {
-  if (!resultUnit) return;
-  downloadStatus.textContent = '';
-  try {
-    downloadResultCard(resultUnit);
-  } catch {
-    downloadStatus.textContent = 'Couldn’t download the card. Please try again.';
-  }
-});
 
 answersField.addEventListener('change', event => {
   if (!event.target.matches('input[name="answer"]')) return;

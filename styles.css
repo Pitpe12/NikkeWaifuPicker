@@ -76,10 +76,10 @@ h2 { font-size: clamp(2.45rem, 5vw, 4.7rem); }
 }
 
 .button-primary { color: var(--paper-light); background: var(--red); }
-.button-primary:hover:not(:disabled) { background: var(--red-dark); }
+.button-primary:hover:not(:disabled, a:not([href])) { background: var(--red-dark); }
 .button-secondary { color: var(--ink); border-color: var(--rule); background: transparent; }
 .button-secondary:hover:not(:disabled) { border-color: var(--ink); background: var(--paper-light); }
-.button:disabled { cursor: default; color: var(--muted); background: #e6e0d5; border-color: transparent; }
+.button:is(:disabled, a:not([href])) { cursor: default; color: var(--muted); background: #e6e0d5; border-color: transparent; }
 
 .exhibit {
   display: grid;
