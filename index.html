@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Answer 12 questions to discover your NIKKE match in this unofficial fan quiz.">
+  <meta name="theme-color" content="#f2eee6">
+  <title>NIKKE Waifu Picker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="roster-elysion-missilis.js" defer></script>
+  <script src="roster-tetra.js" defer></script>
+  <script src="roster-pilgrim-standards.js" defer></script>
+  <script src="matching.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="site-frame">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>NIKKE Waifu Picker</div>
+      <span class="fan-label">Unofficial fan quiz</span>
+    </header>
+
+    <main>
+      <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <h1 id="welcome-title" tabindex="-1">Who’s your <em>NIKKE match?</em></h1>
+          <p>Tell us what draws you in and how you show up for others. Twelve questions lead to one match in the Outpost’s files.</p>
+          <button class="button button-primary" type="button" id="start">Start the quiz</button>
+        </div>
+        <div class="exhibit" aria-hidden="true">
+          <div class="exhibit-label"><span>OUTPOST</span><span>COMPATIBILITY FILE</span></div>
+          <div class="exhibit-art">
+            <span class="reticle reticle-nw"></span><span class="reticle reticle-ne"></span>
+            <span class="reticle reticle-sw"></span><span class="reticle reticle-se"></span>
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="signal"></div>
+          </div>
+          <div class="exhibit-index"><span class="index-stripes"></span><span>FILE CLOSED</span></div>
+        </div>
+      </section>
+
+      <section class="quiz" id="quiz" aria-labelledby="question-title" hidden>
+        <div class="quiz-status">
+          <span id="question-stage"></span>
+          <label for="progress" id="question-count"></label>
+          <progress id="progress" max="12" value="1"></progress>
+        </div>
+        <form id="quiz-form" class="quiz-layout">
+          <h2 id="question-title" tabindex="-1"></h2>
+          <div class="quiz-controls">
+            <fieldset id="answers" aria-labelledby="question-title"></fieldset>
+            <div class="quiz-actions">
+              <button class="button button-secondary" type="button" id="back">Back</button>
+              <button class="button button-primary" type="submit" id="next">Next</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="result" id="result" aria-labelledby="result-title" hidden>
+        <div class="dossier">
+          <div class="dossier-meta"><span>OUTPOST COMPATIBILITY FILE</span><span>FILE OPEN</span></div>
+          <div class="dossier-body">
+            <p class="result-label">Your match</p>
+            <h2 id="result-title" tabindex="-1"></h2>
+            <dl class="result-squad"><dt>Squad</dt><dd id="result-squad"></dd></dl>
+            <p id="result-description"></p>
+          </div>
+          <div class="dossier-index" aria-hidden="true"><span class="index-stripes"></span></div>
+        </div>
+        <div class="result-copy">
+          <h3>Why you matched</h3>
+          <ul class="match-reasons" id="result-reasons"></ul>
+          <div class="result-actions">
+            <button class="button button-primary" type="button" id="retake">Retake the quiz</button>
+            <a class="button button-secondary" id="result-artwork" target="_blank" rel="noopener noreferrer">View unit artwork</a>
+          </div>
+        </div>
+      </section>
+
+      <noscript><p class="message">Enable JavaScript to take the quiz.</p></noscript>
+    </main>
+
+    <footer class="site-footer">
+      <span>Inspired by <a href="https://github.com/Pitpe12/derequiz">Dere Quiz</a></span>
+      <span>Characters from <a href="https://nikke-en.com/">Goddess of Victory: NIKKE</a></span>
+    </footer>
+  </div>
+</body>
+</html>
